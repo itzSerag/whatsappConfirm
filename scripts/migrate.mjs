@@ -1,7 +1,7 @@
 import postgres from 'postgres';
 import { readFile } from 'node:fs/promises';
 
-if (!process.env.DATABASE_URL) throw new Error('Set DATABASE_URL in .env.local first');
+if (!process.env.DATABASE_URL) throw new Error('Set DATABASE_URL in .env first');
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(new URL(process.env.DATABASE_URL).hostname);
 const sql = postgres(process.env.DATABASE_URL, { max: 1, prepare: false, ssl: local ? false : 'require' });
 try {

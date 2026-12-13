@@ -28,7 +28,7 @@ async function readPassword() {
 }
 const password = await readPassword();
 if (password.length < 16 || password.length > 1024) throw new Error('Use a password of 16–1024 characters');
-const path = new URL('../.env.local', import.meta.url);
+const path = new URL('../.env', import.meta.url);
 let env;
 try { env = await readFile(path, 'utf8'); }
 catch { env = await readFile(new URL('../.env.example', import.meta.url), 'utf8'); }
@@ -40,8 +40,8 @@ for (const [key, value] of Object.entries(updates)) {
   env = new RegExp(`^${key}=.*$`, 'm').test(env) ? env.replace(new RegExp(`^${key}=.*$`, 'm'), () => line) : `${env}\n${line}\n`;
 }
 await writeFile(path, env, { mode: 0o600 });
-console.log('\nAdmin credentials saved to .env.local. Add this secret to your authenticator app:');
+console.log('\nAdmin credentials saved to .env. Add this secret to your authenticator app:');
 console.log(secret);
 console.log('\nAccount: DALAL Confirm / admin. Type: time based (TOTP), SHA-1, 6 digits, 30 seconds.');
-console.log('Keep this secret in your password manager. Never commit .env.local or share it in chat.');
+console.log('Keep this secret in your password manager. Never commit .env or share it in chat.');
 console.log('To deploy, copy the environment variables into Vercel project settings.');

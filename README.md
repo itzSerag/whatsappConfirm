@@ -13,14 +13,14 @@ Use Node 22 or newer. In PowerShell:
 ```powershell
 npm install
 npm run admin:setup
-# Edit .env.local with the database connection URL.
+# Edit .env with the database connection URL.
 npm run db:migrate
 npm run dev
 ```
 
 Open http://localhost:3000. With no setup, the root displays a clearly labelled preview using fictional customers. `/demo` always contains fictional data. Real orders require login. `/login` uses one administrator account, a scrypt password hash, and a mandatory six-digit authenticator code. Add the setup script's secret manually to your authenticator app (SHA-1, 30 seconds). Save that secret in a password manager for recovery. No registration or password recovery endpoint is exposed. Rotating the password hash or MFA secret invalidates existing sessions.
 
-Do not send secrets in chat, commit `.env.local`, or put any secret in a `NEXT_PUBLIC_` variable. The setup script refuses to overwrite existing admin credentials. To deliberately rotate them, remove the `ADMIN_PASSWORD_HASH` setting from `.env.local`, rerun setup, update your authenticator and deployment settings. This also rotates cron and verification secrets, so update those consumers.
+Do not send secrets in chat, commit `.env`, or put any secret in a `NEXT_PUBLIC_` variable. The setup script refuses to overwrite existing admin credentials. To deliberately rotate them, remove the `ADMIN_PASSWORD_HASH` setting from `.env`, rerun setup, update your authenticator and deployment settings. This also rotates cron and verification secrets, so update those consumers.
 
 ## Postgres: Supabase or Neon
 
